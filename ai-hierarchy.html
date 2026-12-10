@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>The Hierarchy of AI Technologies</title>
+<meta name="claude:search" content="An English educational website explaining how artificial intelligence, machine learning, deep learning and generative AI nest inside one another. Six pages with flow diagrams, a neural network drawing, a comparison table and a short poll. Looks like a school or university project site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#05081a;--card:rgba(18,26,58,.62);--card2:#16204a;--ink:#eef2ff;--mute:#9aa7d0;--line:rgba(140,160,255,.2);--grid:rgba(120,140,255,.05);--on:#0a0f24;
+--ai:#ffb020;--ml:#2ee6c5;--dl:#8396ff;--gen:#ff5fb0;--acc:#8fa2ff;--sh:rgba(0,0,0,.45);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1fb;--card:rgba(255,255,255,.75);--card2:#e3e8fa;--ink:#101936;--mute:#55618a;--line:rgba(60,80,200,.18);--grid:rgba(60,80,200,.06);--sh:rgba(40,60,160,.15);color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef1fb;--card:rgba(255,255,255,.75);--card2:#e3e8fa;--ink:#101936;--mute:#55618a;--line:rgba(60,80,200,.18);--grid:rgba(60,80,200,.06);--sh:rgba(40,60,160,.15);color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.7;font-size:17px;
+background:radial-gradient(900px 560px at 88% -8%,rgba(131,150,255,.25),transparent 60%),radial-gradient(760px 520px at 0% 105%,rgba(255,95,176,.16),transparent 60%),radial-gradient(600px 400px at 50% 50%,rgba(46,230,197,.06),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/46px 46px,var(--bg);background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#pg{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--ai),var(--ml),var(--dl),var(--gen));box-shadow:0 0 12px var(--acc)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{display:none}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;counter-reset:n;scrollbar-width:none}
+nav a{flex:none;counter-increment:n;padding:8px 15px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;border:1px solid transparent;white-space:nowrap;transition:all .2s}
+nav a::before{content:counter(n,decimal-leading-zero);font:500 12px "JetBrains Mono",monospace;margin-inline-end:8px;opacity:.7}
+nav a:hover{color:var(--ink);border-color:var(--line);background:var(--card)}
+nav a.on{background:var(--c,var(--acc));color:var(--on);font-weight:700;box-shadow:0 6px 28px -6px var(--c,var(--acc))}
+nav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{position:relative;z-index:1;max-width:900px;margin:auto;padding:30px 18px 70px}
+section.page{display:none;position:relative}
+section.page.on{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+section.page[data-n]::before{content:attr(data-n);position:absolute;top:-28px;inset-inline-end:-6px;font:700 clamp(110px,22vw,220px)/1 "Space Grotesk",sans-serif;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.2;pointer-events:none;z-index:-1;letter-spacing:-.05em}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(32px,5.6vw,58px);line-height:1.08;margin:0 0 14px;font-weight:700;letter-spacing:-.03em;background:linear-gradient(100deg,var(--ink) 35%,var(--c,var(--acc)));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+#home h1{background:linear-gradient(100deg,var(--ink) 20%,var(--acc) 55%,var(--gen));-webkit-background-clip:text;background-clip:text}
+h2{font-size:23px;margin:42px 0 12px;font-weight:700;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:28px;height:4px;border-radius:3px;background:var(--c,var(--acc));box-shadow:0 0 14px var(--c,var(--acc))}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:20px;color:var(--mute)}
+.eyebrow,.tag{font:500 12px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;display:inline-block;margin-bottom:16px}
+.eyebrow{color:var(--acc)}
+.tag{padding:5px 14px;border-radius:8px;background:var(--c);color:var(--on);box-shadow:0 0 22px -4px var(--c)}
+.sp{--mx:50%;--my:0%;background-image:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.09),transparent 65%)}
+.box{background-color:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:18px 0;box-shadow:0 18px 40px -24px var(--sh)}
+.box.accent{border-inline-start:0;position:relative;overflow:hidden;padding-inline-start:30px}
+.box.accent::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--c),transparent 130%);box-shadow:0 0 22px var(--c)}
+.rings{position:relative;width:min(84vw,470px);aspect-ratio:1;margin:46px auto 40px}
+.rings::before,.rings::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.rings::before{inset:-7%;border:2px dashed var(--line);animation:spin 60s linear infinite}
+.rings::after{inset:-14%;border:1px solid var(--line);border-top-color:var(--gen);border-bottom-color:var(--ml);animation:spin 28s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rings a{position:absolute;border-radius:50%;display:flex;justify-content:center;color:var(--on);font-weight:700;text-decoration:none;padding-top:3.4%;font-size:clamp(12px,3.1vw,17px);text-align:center;box-shadow:0 0 80px -10px var(--c),inset 0 0 0 2px rgba(255,255,255,.28),inset 0 -20px 40px -20px rgba(0,0,0,.35);transition:transform .3s,filter .3s}
+.r1{inset:0;background:radial-gradient(circle at 30% 20%,#ffd37a,var(--ai));--c:var(--ai)}
+.r2{inset:15% 15% 8% 15%;background:radial-gradient(circle at 30% 20%,#9af5e3,var(--ml));--c:var(--ml)}
+.r3{inset:30% 25% 12% 25%;background:radial-gradient(circle at 30% 20%,#c3ccff,var(--dl));--c:var(--dl)}
+.r4{inset:48% 35% 20% 35%;background:radial-gradient(circle at 30% 20%,#ffb0d8,var(--gen));--c:var(--gen);align-items:center;padding:0!important;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.rings a:hover{filter:brightness(1.15) saturate(1.1)}
+.hint{text-align:center;color:var(--mute);font-size:15px;margin-inline:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:30px 0}
+.cards a{display:block;text-decoration:none;color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cards a:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 22px 44px -22px var(--c)}
+.cards i{font:700 13px "JetBrains Mono",monospace;font-style:normal;color:var(--on);background:var(--c);padding:3px 10px;border-radius:7px}
+.cards b{display:block;font-size:19px;margin:12px 0 4px}
+.cards span{color:var(--mute);font-size:15px;line-height:1.5;display:block}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0;counter-reset:s}
+.flow div{background-color:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;counter-increment:s;font-size:15.5px;line-height:1.55;position:relative;overflow:hidden;color:var(--mute);transition:transform .25s,border-color .25s,box-shadow .25s}
+.flow div:hover{transform:translateY(-5px);border-color:var(--c,var(--acc));box-shadow:0 20px 40px -22px var(--c,var(--acc))}
+.flow div::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--c,var(--acc)),transparent)}
+.flow b{display:block;font-size:17.5px;color:var(--ink);margin-bottom:3px}
+.flow b::before{content:"0" counter(s);font:700 26px "JetBrains Mono",monospace;color:var(--c,var(--acc));display:block;line-height:1.3;text-shadow:0 0 18px var(--c,var(--acc))}
+.tw{overflow-x:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px -24px var(--sh)}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--card)}
+th,td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:start;font-size:15.5px;line-height:1.55}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td,tr:hover td{background:rgba(143,162,255,.07)}
+th{background:var(--card2);font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--acc))}
+td:first-child{font-weight:700}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+svg text{font-family:"JetBrains Mono",monospace;fill:var(--mute)}
+.ln{stroke:var(--acc);opacity:.4;stroke-dasharray:3 9;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.nd{transform-box:fill-box;transform-origin:center;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.3);filter:brightness(1.3)}}
+.poll button{font:inherit;font-weight:600;padding:9px 20px;margin:4px 8px 4px 0;border-radius:12px;border:1px solid var(--gen);background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
+.poll button:hover:not(:disabled){background:var(--gen);color:var(--on);box-shadow:0 8px 24px -8px var(--gen);transform:translateY(-2px)}
+.poll button:disabled{opacity:.55;cursor:default}
+.bar{height:28px;border-radius:10px;background:var(--card2);margin:6px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gen),var(--dl));width:0;transition:width .5s;color:var(--on);font-style:normal;font-weight:700;font-size:14px;padding-inline:10px;line-height:28px}
+.pn{display:flex;justify-content:space-between;margin-top:46px;gap:10px;flex-wrap:wrap}
+.pn a{color:var(--ink);font-weight:600;text-decoration:none;padding:12px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:all .25s}
+.pn a:hover{border-color:var(--acc);box-shadow:0 10px 28px -10px var(--acc);transform:translateY(-3px)}
+ul{padding-inline-start:22px;margin:0 0 12px}li{margin-bottom:6px}li::marker{color:var(--c,var(--acc))}
+footer{position:relative;z-index:1;text-align:center;color:var(--mute);font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:22px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (min-width:900px){
+header{position:fixed;inset:0 auto 0 0;width:270px;border-bottom:0;border-right:1px solid var(--line);padding-top:30px}
+.brand{display:block;padding:0 26px 26px;font-size:21px;font-weight:700;line-height:1.2}
+.brand small{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.18em;color:var(--acc);margin-bottom:8px}
+nav{flex-direction:column;overflow:visible;padding:0 14px}
+nav a{padding:11px 14px}
+main{margin:0 0 0 270px;max-width:none;padding:60px 56px 80px}
+main>section{max-width:860px}
+footer{margin-left:270px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+#snd,#mus{position:fixed;z-index:25;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px -10px var(--sh);transition:transform .2s,border-color .2s}
+#snd:hover,#mus:hover{transform:scale(1.08);border-color:var(--acc)}
+#snd svg,#mus svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mus{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#mus.playing{border-color:var(--gen);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,95,176,.55)}100%{box-shadow:0 0 0 18px rgba(255,95,176,0)}}
+.blob{position:fixed;z-index:0;border-radius:50%;filter:blur(90px);opacity:.32;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--dl);top:-100px;right:10%}
+.b2{width:380px;height:380px;background:var(--gen);bottom:-120px;left:20%;animation-delay:-8s}
+.b3{width:320px;height:320px;background:var(--ml);top:40%;left:-120px;animation-delay:-14s;opacity:.2}
+@keyframes drift{to{transform:translate(80px,-60px) scale(1.2)}}
+#glow{position:fixed;top:0;left:0;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(143,162,255,.2),transparent 65%);z-index:0;pointer-events:none;will-change:transform}
+.mq{overflow:hidden;margin:28px 0 6px;border-block:1px solid var(--line);padding:11px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;width:max-content;animation:mq 30s linear infinite;font:500 13px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.mq span{padding-inline-end:42px;white-space:nowrap}
+.mq span::after{content:"\2726";margin-inline-start:42px;color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+#home h1{background:linear-gradient(100deg,var(--ink),var(--acc),var(--gen),var(--acc),var(--ink));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:sh 8s ease-in-out infinite alternate}
+@keyframes sh{from{background-position:0 0}to{background-position:100% 0}}
+.cards a,.rings{transition:transform .2s ease-out,border-color .25s,box-shadow .25s}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="glow"></div>
+<canvas id="bg" aria-hidden="true"></canvas><div id="pg"></div>
+<header><div class="brand"><small>PROJECT 03</small>The Hierarchy of AI Technologies</div><nav id="nav" aria-label="Site pages">
+<a href="#home" data-p="home">Home</a>
+<a href="#ai" data-p="ai" style="--c:var(--ai)">Artificial Intelligence</a>
+<a href="#ml" data-p="ml" style="--c:var(--ml)">Machine Learning</a>
+<a href="#dl" data-p="dl" style="--c:var(--dl)">Deep Learning</a>
+<a href="#compare" data-p="compare">Comparing Approaches</a>
+<a href="#genai" data-p="genai" style="--c:var(--gen)">Generative AI</a>
+</nav></header>
+<main>
+
+<section class="page" id="home">
+<span class="eyebrow">Project 03 · Part 2 of 2</span>
+<h1>The Hierarchy of AI Technologies</h1>
+<p class="lead">Four technologies, each one a part of the one before it. Select a circle to read about it.</p>
+<div class="mq" aria-hidden="true"><div><span>Artificial Intelligence</span><span>Machine Learning</span><span>Deep Learning</span><span>Generative AI</span><span>Artificial Intelligence</span><span>Machine Learning</span><span>Deep Learning</span><span>Generative AI</span></div></div>
+<div class="rings" role="group" aria-label="Nested circles diagram">
+<a class="r1" href="#ai">Artificial Intelligence (AI)</a>
+<a class="r2" href="#ml">Machine Learning (ML)</a>
+<a class="r3" href="#dl">Deep Learning (DL)</a>
+<a class="r4" href="#genai">GenAI</a>
+</div>
+<p class="hint">GenAI sits inside DL, DL inside ML, and ML inside AI.</p>
+<div class="cards">
+<a href="#ai" style="--c:var(--ai)"><i>AI</i><b>Artificial Intelligence</b><span>Machines doing tasks that need human intelligence, driven by hand-written rules.</span></a>
+<a href="#ml" style="--c:var(--ml)"><i>ML</i><b>Machine Learning</b><span>Systems that learn patterns from labeled examples instead of fixed rules.</span></a>
+<a href="#dl" style="--c:var(--dl)"><i>DL</i><b>Deep Learning</b><span>Multi-layer neural networks that learn rich features from huge datasets.</span></a>
+<a href="#genai" style="--c:var(--gen)"><i>GenAI</i><b>Generative AI</b><span>Models that create new text, code and images, and need careful checking.</span></a>
+</div>
+<div class="box"><p style="margin:0">On every page we follow one example: <b>classifying spam email</b>. We see how a programmer solves it at each stage, and how the programmer's role changes from one stage to the next.</p></div>
+</section>
+
+<section class="page" id="ai" style="--c:var(--ai)">
+<span class="tag">Page 1</span>
+<h1>What is Artificial Intelligence?</h1>
+<p class="lead">Artificial intelligence (AI) is any computer system that performs a task that normally needs human intelligence, such as recognizing, deciding or understanding.</p>
+<h2>The problem: spam email</h2>
+<p>Your inbox receives many advertising and scam messages. We want a program that separates them from important mail automatically.</p>
+<h2>The traditional solution: explicit rules</h2>
+<p>The programmer writes «if… then…» rules by hand, then tests the program on messages.</p>
+<div class="flow">
+<div><b>Collect examples</b>The programmer reads a sample of spam and notes what repeats in it.</div>
+<div><b>Write the rules</b>For example: if the words “win” or “free” or a suspicious link appear, the message is spam.</div>
+<div><b>Apply the rules</b>The program checks each incoming message against the rules in order.</div>
+<div><b>Decide</b>If a rule matches, the message goes to the spam folder. Otherwise it stays in the inbox.</div>
+<div><b>Update by hand</b>When spammers switch to new wording, the programmer edits the rules.</div>
+</div>
+<div class="box accent"><b>The programmer's role here:</b> they discover the patterns and turn them into rules. The program learns nothing by itself and only does what it was told.</div>
+<div class="box"><b>Limits of this approach:</b> the rules never end, and every new trick needs a new rule. It can also block good messages that happen to contain the word “free”.</div>
+<div class="pn"><a href="#home">← Home</a><a href="#ml">Machine Learning →</a></div>
+</section>
+
+<section class="page" id="ml" style="--c:var(--ml)">
+<span class="tag">Page 2</span>
+<h1>Machine Learning (ML)</h1>
+<p class="lead">In machine learning we do not write the rules by hand. We give the computer many examples and let it find the patterns itself.</p>
+<h2>Supervised and unsupervised learning</h2>
+<div class="tw"><table>
+<tr><th></th><th>Supervised learning</th><th>Unsupervised learning</th></tr>
+<tr><td>Data</td><td>Examples with ready-made labels: “spam” or “not spam”</td><td>Examples with no labels</td></tr>
+<tr><td>Goal</td><td>Predict the label of a new message</td><td>Discover hidden groups and patterns</td></tr>
+<tr><td>Example</td><td>Sorting email into spam and not spam</td><td>Grouping customers by buying behavior</td></tr>
+</table></div>
+<h2>Training a spam classifier</h2>
+<div class="flow">
+<div><b>Collect data</b>Thousands of real emails, both spam and legitimate.</div>
+<div><b>Label</b>Each email gets a tag, spam or not spam, usually added by people.</div>
+<div><b>Train</b>The examples go through an algorithm such as Naive Bayes, which adjusts itself to reduce its mistakes.</div>
+<div><b>Select</b>Several models are compared on emails they have never seen, and the most accurate is chosen.</div>
+</div>
+<div class="box accent"><b>The programmer's role here:</b> they do not write the rules. They prepare the data, choose the algorithm, measure accuracy and improve the model. The rules come out of the data.</div>
+<div class="box"><b>Compared with Page 1:</b> the steps change from “write a rule” to “show examples”. When spam changes style, it is enough to retrain on recent data.</div>
+<div class="pn"><a href="#ai">← Artificial Intelligence</a><a href="#dl">Deep Learning →</a></div>
+</section>
+
+<section class="page" id="dl" style="--c:var(--dl)">
+<span class="tag">Page 3</span>
+<h1>Deep Learning (DL)</h1>
+<p class="lead">Deep learning is a type of machine learning that uses artificial neural networks with many layers. “Deep” refers to the number of layers.</p>
+<h2>Layers of the network</h2>
+<svg viewBox="0 0 560 250" role="img" aria-label="A neural network with four layers">
+<g stroke="var(--line)" stroke-width="1.3" id="lines"></g>
+<g id="nodes"></g>
+<g font-size="15" text-anchor="middle"><text x="70" y="242">Input</text><text x="200" y="242">Hidden 1</text><text x="340" y="242">Hidden 2</text><text x="490" y="242">Output</text></g>
+</svg>
+<ul>
+<li><b>Input layer:</b> receives the raw data, such as the words of an email.</li>
+<li><b>Hidden layers:</b> each layer builds more abstract features from the one before.</li>
+<li><b>Output layer:</b> gives the result, such as the probability that the email is spam.</li>
+</ul>
+<h2>How much does it resemble the brain?</h2>
+<div class="box accent"><b>What is similar:</b> simple units called neurons are connected together, and the strength of the connections changes as the network learns.</div>
+<div class="box"><b>Where the comparison stops:</b> the brain learns from few examples and uses very little energy, while a network needs huge data and heavy computing power. The brain is far more complex, and a network is mathematical operations, not understanding or awareness.</div>
+<h2>The programmer's role</h2>
+<ul>
+<li><b>Design:</b> choose the number of layers, the number of neurons and the type of network.</li>
+<li><b>Training:</b> supply a lot of clean data and tune the learning rate and number of training rounds.</li>
+<li><b>Monitoring:</b> watch performance and avoid overfitting.</li>
+</ul>
+<div class="pn"><a href="#ml">← Machine Learning</a><a href="#compare">Comparing Approaches →</a></div>
+</section>
+
+<section class="page" id="compare" style="--c:var(--acc)">
+<span class="tag">Page 4</span>
+<h1>The Programmer's Role: Traditional vs. Machine Learning</h1>
+<div class="tw"><table>
+<tr><th>Criterion</th><th>Traditional programming</th><th>Machine learning</th></tr>
+<tr><td>Effort</td><td>High effort writing and updating rules by hand</td><td>High effort preparing data and training, less writing logic</td></tr>
+<tr><td>Data</td><td>Little, enough to understand the problem</td><td>A lot, and its quality decides the result</td></tr>
+<tr><td>Accuracy</td><td>Good for clear, limited problems, weaker as complexity grows</td><td>Usually higher on complex problems when good data is available</td></tr>
+<tr><td>Explainability</td><td>High: you can trace the rule behind a decision</td><td>Lower and model-dependent. Decision trees are clearer than deep networks</td></tr>
+</table></div>
+<div class="box"><b>In short:</b> in traditional programming the programmer writes <i>how</i> to solve the problem. In machine learning the programmer provides <i>examples</i> of the solution and lets the model work out the method.</div>
+<h2>Suggested sources</h2>
+<ul>
+<li>IBM: the pages “What is machine learning?” and “What is deep learning?”.</li>
+<li>Google: Machine Learning Crash Course.</li>
+<li>Book: “Artificial Intelligence: A Modern Approach” by Russell and Norvig.</li>
+</ul>
+<p style="color:var(--mute);font-size:15px">Check the links and current editions before submitting, and list only the sources you actually used.</p>
+<h2>Quick poll</h2>
+<div class="box poll" id="poll">
+<p><b>Have you used generative AI (GenAI) tools for your studies?</b></p>
+<div id="btns"></div><div id="res"></div>
+<p style="color:var(--mute);font-size:14px;margin:8px 0 0">Demo poll: results show on this page only and are not saved.</p>
+</div>
+<div class="pn"><a href="#dl">← Deep Learning</a><a href="#genai">Generative AI →</a></div>
+</section>
+
+<section class="page" id="genai" style="--c:var(--gen)">
+<span class="tag">Page 5</span>
+<h1>The Programmer in the Age of Generative AI</h1>
+<p class="lead">GenAI models produce new content, such as text, code or images, after being trained on huge amounts of data.</p>
+<h2>How the programmer's role is changing</h2>
+<div class="tw"><table>
+<tr><th>From</th><th>To</th></tr>
+<tr><td>Writing every line by hand</td><td>Describing the need precisely and reviewing the suggested code</td></tr>
+<tr><td>Searching forums for solutions</td><td>Conversing with the model and steering it</td></tr>
+<tr><td>Implementing</td><td>Designing, testing and taking responsibility for the result</td></tr>
+</table></div>
+<h2>The “hallucination” problem</h2>
+<div class="box accent"><p>A hallucination is when a model gives an answer that sounds confident and convincing but is wrong or invented, such as a source that does not exist or a function that is not real. The cause is that the model predicts the most likely wording and does not check facts against reality.</p></div>
+<h2>Ways to check and verify outputs</h2>
+<div class="flow">
+<div><b>Run the code</b>Test everything the model writes with varied cases before relying on it.</div>
+<div><b>Compare with sources</b>Check official documentation and reliable references.</div>
+<div><b>Ask again differently</b>If the answer changes between phrasings, treat it as doubtful.</div>
+<div><b>Ask for sources and check them</b>Confirm the link or reference exists and really says what is claimed.</div>
+</div>
+<h2>Conclusion: does GenAI replace the programmer?</h2>
+<div class="box"><p style="margin:0">No, but it changes the work. The programmer moves from writing details to defining the problem precisely, reviewing outputs and verifying them. The stronger the model, the more the programmer's own understanding matters for catching its mistakes.</p></div>
+<div class="pn"><a href="#compare">← Comparing Approaches</a><a href="#home">Home →</a></div>
+</section>
+
+</main>
+<footer>Project 03 · The Hierarchy of AI Technologies</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('#nav a')];
+function show(){
+  let h=(location.hash||'#home').slice(1);
+  const el=document.getElementById(h);
+  if(!el||!el.classList.contains('page'))h='home';
+  pages.forEach(p=>p.classList.toggle('on',p.id===h));
+  links.forEach(a=>{const on=a.dataset.p===h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+(function(){
+  const xs=[70,200,340,490],ns=[4,5,5,2],pos=xs.map((x,i)=>Array.from({length:ns[i]},(_,j)=>[x,(200/(ns[i]+1))*(j+1)+10]));
+  const cols=['var(--ai)','var(--dl)','var(--dl)','var(--gen)'];let L='',N='';
+  for(let i=0;i<3;i++)pos[i].forEach(a=>pos[i+1].forEach(b=>L+=`<line class="ln" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`));
+  pos.forEach((l,i)=>l.forEach(p=>N+=`<circle class="nd" style="animation-delay:${(i*.35+p[1]/300).toFixed(2)}s" cx="${p[0]}" cy="${p[1]}" r="12" fill="${cols[i]}"/>`));
+  document.getElementById('lines').innerHTML=L;document.getElementById('nodes').innerHTML=N;
+})();
+(function(){
+  const opts=['Yes, a lot','Sometimes','No'],c=[0,0,0];let voted=false;
+  const b=document.getElementById('btns'),r=document.getElementById('res');
+  function draw(){const t=c.reduce((a,x)=>a+x,0)||1;r.innerHTML=opts.map((o,i)=>`<div>${o}<div class="bar"><i style="width:${Math.round(c[i]/t*100)}%">${c[i]?Math.round(c[i]/t*100)+'%':''}</i></div></div>`).join('')}
+  opts.forEach((o,i)=>{const e=document.createElement('button');e.textContent=o;e.onclick=()=>{if(voted)return;voted=true;c[i]++;draw();[...b.children].forEach(x=>x.disabled=true)};b.appendChild(e)});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['ai','ml','dl','compare','genai'].forEach((id,i)=>{const e=document.getElementById(id);if(e)e.dataset.n='0'+(i+1)});
+  // spotlight
+  const sp=document.querySelectorAll('.box,.flow div,.cards a');
+  sp.forEach(e=>{e.classList.add('sp');e.addEventListener('pointermove',ev=>{const r=e.getBoundingClientRect();e.style.setProperty('--mx',(ev.clientX-r.left)+'px');e.style.setProperty('--my',(ev.clientY-r.top)+'px')})});
+  // reveal
+  if(!rm&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+    document.querySelectorAll('section.page h2,section.page .box,section.page .flow div,section.page .tw,section.page .cards a,section.page ul').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+  }
+  // progress
+  const pg=document.getElementById('pg');
+  function prog(){const h=document.documentElement;const m=h.scrollHeight-innerHeight;pg.style.width=(m>0?scrollY/m*100:0)+'%'}
+  addEventListener('scroll',prog,{passive:true});addEventListener('hashchange',prog);prog();
+  // neural background
+  const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,pts=[];
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(70,W*H/20000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+  let run=0;function draw(){
+    run=0;const col=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#8fa2ff';
+    cx.clearRect(0,0,W,H);cx.fillStyle=col;cx.strokeStyle=col;
+    pts.forEach(p=>{if(!rm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}});
+    for(let i=0;i<pts.length;i++){const a=pts[i];cx.globalAlpha=.55;cx.beginPath();cx.arc(a.x,a.y,1.8,0,6.3);cx.fill();
+      for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){cx.globalAlpha=(1-d/140)*.28;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+    if(!rm&&!document.hidden&&!run){run=1;requestAnimationFrame(draw)}
+  }
+  size();draw();addEventListener('resize',()=>{size();if(rm)draw()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rm&&!run){run=1;requestAnimationFrame(draw)}});
+})();
+<script>
+(function(){
+  let ac,mg,sg,sx,rv,on=true,mus=true,started=false,next=0,bar=0,unlocked=false;
+  try{on=localStorage.getItem('snd')!=='off';mus=localStorage.getItem('mus')!=='off'}catch(e){}
+  function init(){
+    if(ac)return ac;
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    ac=new C();
+    const comp=ac.createDynamicsCompressor();comp.connect(ac.destination);
+    rv=ac.createConvolver();const n=ac.sampleRate*3,buf=ac.createBuffer(2,n,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+    rv.buffer=buf;const wet=ac.createGain();wet.gain.value=.6;rv.connect(wet);wet.connect(comp);
+    mg=ac.createGain();mg.gain.value=0;mg.connect(comp);mg.connect(rv);
+    sg=ac.createGain();sg.gain.value=1;sg.connect(comp);
+    sx=ac.createGain();sx.gain.value=.35;sg.connect(sx);sx.connect(rv);
+    return ac;
+  }
+  function ready(){const a=init();if(!a)return Promise.reject();return a.state==='running'?Promise.resolve(a):a.resume().then(()=>a)}
+  function note(dest,f,t,peak,att,dur,type,lp){
+    const o=ac.createOscillator(),v=ac.createGain();o.type=type||'sine';o.frequency.value=f;
+    v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(peak,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    if(lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);fl.connect(v)}else o.connect(v);
+    v.connect(dest);o.start(t);o.stop(t+dur+.05);
+  }
+  const pent=[523.25,587.33,659.25,783.99,880];
+  function click(low){
+    if(!on)return;
+    ready().then(()=>{const t=ac.currentTime,f=pent[(Math.random()*5)|0]*(low?.5:1);
+      note(sg,f,t,.17,.008,.4,'sine');note(sg,f*2,t,.05,.008,.22,'sine');note(sg,f*1.5,t+.03,.04,.01,.32,'triangle',3000)}).catch(()=>{});
+  }
+  // calm ambient music: Am9 - Fmaj7 - Cmaj9 - G6, soft pads + slow bells
+  const ch=[[110,220,261.63,329.63,392,493.88],[87.31,174.61,220,261.63,329.63,392],[130.81,261.63,329.63,392,587.33],[98,196,246.94,293.66,329.63,440]];
+  const bells=[440,523.25,587.33,659.25,783.99,880,1046.5];
+  function sched(){
+    while(next<ac.currentTime+1.5){
+      const c=ch[bar%4],t=next;
+      c.forEach((f,i)=>[0,1].forEach(k=>note(mg,f*(k?1.004:.996),t,i===0?.05:.028,2.2,10.5,k?'triangle':'sine',i===0?500:1100)));
+      for(let b=0;b<8;b++)if(Math.random()<.5)note(mg,bells[(Math.random()*bells.length)|0],t+b+Math.random()*.4,.05,.02,3.2,'sine');
+      next+=8;bar++;
+    }
+  }
+  const mb=document.createElement('button'),sb=document.createElement('button');
+  mb.id='mus';sb.id='snd';mb.type=sb.type='button';
+  const I={mus:['<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>','<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="m3 3 18 18"/>'],
+    snd:['<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>','<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>']};
+  function paint(){
+    mb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I.mus[mus?0:1]+'</svg>';
+    sb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I.snd[on?0:1]+'</svg>';
+    mb.setAttribute('aria-pressed',String(mus));sb.setAttribute('aria-pressed',String(on));
+    mb.setAttribute('aria-label',mus?'Pause calm music':'Play calm music');sb.setAttribute('aria-label',on?'Mute click sounds':'Unmute click sounds');
+    mb.title=mus?'Music on':'Music off';sb.title=on?'Click sounds on':'Click sounds off';
+    mb.classList.toggle('playing',mus&&started);
+  }
+  function startMusic(){
+    if(!mus)return;
+    ready().then(()=>{if(!started){started=true;next=ac.currentTime+.1;setInterval(sched,250)}sched();mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.setTargetAtTime(.35,ac.currentTime,1.6);paint()}).catch(()=>{});
+  }
+  function stopMusic(){if(mg)mg.gain.setTargetAtTime(0,ac.currentTime,.4);paint()}
+  mb.onclick=()=>{mus=!mus;try{localStorage.setItem('mus',mus?'on':'off')}catch(e){}if(mus)startMusic();else stopMusic();paint()};
+  sb.onclick=()=>{on=!on;try{localStorage.setItem('snd',on?'on':'off')}catch(e){}paint();if(on)click(false)};
+  paint();document.body.appendChild(mb);document.body.appendChild(sb);
+  function unlock(){if(unlocked)return;unlocked=true;startMusic()}
+  ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+  document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('a,button');if(!el||el.disabled||el.id==='snd'||el.id==='mus')return;click(el.closest('.rings')!==null)},true);
+  document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(mus||on)ac.resume()});
+})();
+(function(){
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(matchMedia('(pointer:fine)').matches&&!rm){
+    const g=document.getElementById('glow');let x=0,y=0,q=0;
+    addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!q){q=1;requestAnimationFrame(()=>{g.style.transform='translate('+(x-210)+'px,'+(y-210)+'px)';q=0})}});
+    document.querySelectorAll('.cards a,.rings').forEach(el=>{
+      const k=el.classList.contains('rings')?5:9;
+      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        el.style.transform='perspective(800px) rotateX('+(-py*k).toFixed(2)+'deg) rotateY('+(px*k*1.2).toFixed(2)+'deg)'+(el.tagName==='A'?' translateY(-6px)':'')});
+      el.addEventListener('pointerleave',()=>{el.style.transform=''});
+    });
+  }
+})();
+</script>
+</body>
+</html>
